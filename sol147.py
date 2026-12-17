@@ -8,22 +8,40 @@ class Solution(object):
 
         dummy = ListNode(0)
         dummy.next = head
-        current = head
+        temp  = dummy
 
-        while current:
+        slow = head
+        fast = head.next if head else None
 
-            nextNode = current.next
+        while fast:
 
-            prev = dummy
+            if fast.val < slow.val:
 
-            while prev.next and prev.next.val<current.val:
-                prev = prev.next
+                while temp != slow:
 
+                    if temp.next.val > fast.val:
+                        nxt = fast.next
+                        slow.next = nxt
+                        p = temp.next
+                        temp.next = fast
+                        fast.next = p
 
-            current.next = prev.next
-            prev.next = current
+                        break
 
-            current = nextNode
+                    else:
+
+                        temp = temp.next
+
+                temp = dummy
+                fast = slow.next
+
+            else:
+
+                slow  = fast
+                fast = fast.next
 
 
         return dummy.next
+
+
+                
